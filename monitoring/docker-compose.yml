@@ -18,5 +18,15 @@ services:
       - ./blackbox/blackbox.yml:/etc/blackbox_exporter/config.yml:ro
     restart: unless-stopped
 
+  camara-1:
+    image: nginx:1.27-alpine
+    container_name: camara-1
+    restart: unless-stopped
+
+  camara-2:
+    image: nginx:1.27-alpine
+    container_name: camara-2
+    restart: unless-stopped
+
 volumes:
   prometheus-data:
