@@ -9,5 +9,14 @@ services:
       - prometheus-data:/prometheus
     restart: unless-stopped
 
+  blackbox:
+    image: prom/blackbox-exporter:v0.25.0
+    container_name: blackbox
+    ports:
+      - "9115:9115"
+    volumes:
+      - ./blackbox/blackbox.yml:/etc/blackbox_exporter/config.yml:ro
+    restart: unless-stopped
+
 volumes:
   prometheus-data:
