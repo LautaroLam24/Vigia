@@ -1,0 +1,20 @@
+groups:
+  - name: camaras
+    rules:
+      - alert: CamaraCaida
+        expr: probe_success{job="camaras"} == 0
+        for: 2m
+        labels:
+          severity: critical
+        annotations:
+          summary: "Cámara {{ $labels.instance }} caída"
+          description: "{{ $labels.instance }} no responde hace más de 2 minutos."
+
+      - alert: BlackboxCaido
+        expr: up{job="blackbox"} == 0
+        for: 1m
+        labels:
+          severity: critical
+        annotations:
+          summary: "Blackbox no responde"
+          description: "Sin Blackbox no se puede probar ninguna cámara."
